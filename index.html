@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V.E.D.A. - Voice Emotion Detection Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="veda-style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com">
+      
+
+    
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      el.classList.add('visible');
+    });
+  });
+</script>
+
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Sora:wght@300;400;600&family=Inter:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="style.css" />
+    <style>
+ 
+    </style>
+</head>
+<body class="min-h-screen">
+     <div class="data-grid"></div>
+         <!-- Floating Mic Button -->
+    <!-- <div class="floating-mic" id="micButton">
+        <i class="fas fa-microphone text-white text-2xl"></i>
+    </div> -->
+    <!-- Navigation -->
+
+<nav class="glass fixed w-full z-50">
+    <nav class="bg-black bg-opacity-50 backdrop-filter backdrop-blur-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center"> -->
+                        <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold title-font text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">V.E.D.A.</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-cyan-400 transition">Home</a>
+                        <a href="#dashboard" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-cyan-400 transition">Dashboard</a>
+                        <a href="#features" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-cyan-400 transition">Features</a>
+                        <a href="#tech" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-cyan-400 transition">Technology</a>
+                        <a href="#demo" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-cyan-400 transition">Demo</a>
+                    </div>
+                </div>
+                <button class="bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 rounded-full hover:opacity-90 transition flex items-center space-x-2">
+            <span>Try Demo</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+            </svg>
+        </button>
+        <button id="login-btn" class="glass px-6 py-2 rounded-full border border-[#29B6F6] hover:bg-[#29B6F6] hover:text-[#0A0F24] transition-all duration-300 glow-box">
+            Login
+        </button>
+        <button class="md:hidden text-2xl">
+             ☰
+        </button>
+                
+            </div>
+        </div>
+    </nav>
+    </nav>
+
+
+<!-- Main Container -->
+    <!-- <div class="container mx-auto px-4" id="mainContent" style="display: none;"> -->
+        <!-- Hero Section -->
+           <!-- <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0A0F24] to-[#1A1039] opacity-90"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+<!-- Animated AI mesh background -->
+            <!-- <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3QgZmlsbD0idXJsKCNwYXR0ZXJuKSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIvPjwvc3ZnPg==');"></div>
+        </div> --> -->
+
+        <section class="section flex flex-col justify-center items-center relative overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute top-1/4 left-1/4 w-20 h-20 rounded-full bg-blue-500 opacity-20 blur-3xl"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-32 h-32 rounded-full bg-green-500 opacity-20 blur-3xl"></div>
+                <div class="absolute top-1/3 right-1/3 w-24 h-24 rounded-full bg-pink-500 opacity-20 blur-3xl"></div>
+            </div>
+            
+            <div class="relative z-10 text-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 neon-text-blue typing-text">........V.E.D.A........</h1>
+                <p class="text-xl md:text-2xl mb-12 text-gray-300">first voice-emotion detection assistant — smarter than smart.</p>
+                
+    <!-- Hero Section
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        
+        <div class="particles" id="particles-js"></div>
+        
+        <div class="max-w-7xl mx-auto text-center">
+            
+            <h1 class="hero-title text-5xl md:text-7xl font-bold title-font mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                Meet V.E.D.A — Your Home Just Got Emotions.
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-4xl mx-auto">
+                The world's first voice-emotion detection assistant — smarter than smart.
+            </p> -->
+                <!-- Waveform animation -->
+                 <!-- <div class="waveform bg-[#0A0F24] rounded-lg p-4"></div> -->
+<!-- <div class="waveform"> -->
+    <br><br><br>
+  <div class="waveformxx-bar" style="left: 0%; animation-delay: 0.1s;"></div>
+  <div class="waveformxx-bar" style="left: 2.5%; animation-delay: 0.12s;"></div>
+  <div class="waveformxx-bar" style="left: 5%; animation-delay: 0.14s;"></div>
+  <div class="waveformxx-bar" style="left: 7.5%; animation-delay: 0.16s;"></div>
+  <div class="waveformxx-bar" style="left: 10%; animation-delay: 0.18s;"></div>
+  <div class="waveformxx-bar" style="left: 12.5%; animation-delay: 0.2s;"></div>
+  <div class="waveformxx-bar" style="left: 15%; animation-delay: 0.22s;"></div>
+  <div class="waveformxx-bar" style="left: 17.5%; animation-delay: 0.24s;"></div>
+  <div class="waveformxx-bar" style="left: 20%; animation-delay: 0.26s;"></div>
+  <div class="waveformxx-bar" style="left: 22.5%; animation-delay: 0.28s;"></div>
+  <div class="waveformxx-bar" style="left: 25%; animation-delay: 0.3s;"></div>
+  <div class="waveformxx-bar" style="left: 27.5%; animation-delay: 0.32s;"></div>
+  <div class="waveformxx-bar" style="left: 30%; animation-delay: 0.34s;"></div>
+  <div class="waveformxx-bar" style="left: 32.5%; animation-delay: 0.36s;"></div>
+  <div class="waveformxx-bar" style="left: 35%; animation-delay: 0.38s;"></div>
+  <div class="waveformxx-bar" style="left: 37.5%; animation-delay: 0.4s;"></div>
+  <div class="waveformxx-bar" style="left: 40%; animation-delay: 0.42s;"></div>
+  <div class="waveformxx-bar" style="left: 42.5%; animation-delay: 0.44s;"></div>
+  <div class="waveformxx-bar" style="left: 45%; animation-delay: 0.46s;"></div>
+  <div class="waveformxx-bar" style="left: 47.5%; animation-delay: 0.48s;"></div>
+  <div class="waveformxx-bar" style="left: 50%; animation-delay: 0.5s;"></div>
+  <div class="waveformxx-bar" style="left: 52.5%; animation-delay: 0.48s;"></div>
+  <div class="waveformxx-bar" style="left: 55%; animation-delay: 0.46s;"></div>
+  <div class="waveformxx-bar" style="left: 57.5%; animation-delay: 0.44s;"></div>
+  <div class="waveformxx-bar" style="left: 60%; animation-delay: 0.42s;"></div>
+  <div class="waveformxx-bar" style="left: 62.5%; animation-delay: 0.4s;"></div>
+  <div class="waveformxx-bar" style="left: 65%; animation-delay: 0.38s;"></div>
+  <div class="waveformxx-bar" style="left: 67.5%; animation-delay: 0.36s;"></div>
+  <div class="waveformxx-bar" style="left: 70%; animation-delay: 0.34s;"></div>
+  <div class="waveformxx-bar" style="left: 72.5%; animation-delay: 0.32s;"></div>
+  <div class="waveformxx-bar" style="left: 75%; animation-delay: 0.3s;"></div>
+  <div class="waveformxx-bar" style="left: 77.5%; animation-delay: 0.28s;"></div>
+  <div class="waveformxx-bar" style="left: 80%; animation-delay: 0.26s;"></div>
+  <div class="waveformxx-bar" style="left: 82.5%; animation-delay: 0.24s;"></div>
+  <div class="waveformxx-bar" style="left: 85%; animation-delay: 0.22s;"></div>
+  <div class="waveformxx-bar" style="left: 87.5%; animation-delay: 0.2s;"></div>
+  <div class="waveformxx-bar" style="left: 90%; animation-delay: 0.18s;"></div>
+  <div class="waveformxx-bar" style="left: 92.5%; animation-delay: 0.16s;"></div>
+  <div class="waveformxx-bar" style="left: 95%; animation-delay: 0.14s;"></div>
+  <div class="waveformxx-bar" style="left: 97.5%; animation-delay: 0.12s;"></div>
+</div>
+
+<body class="bg-black text-white">
+
+    
+<div class="bg-gray-900 p-8 rounded-xl shadow-xl">
+
+</div>
+
+</div>
+
+<!-- 3D Device with light beams -->
+        <div class="absolute top-15/14 left-1/2 transform -translate-x-1/2 -translate-y-3/4 z-0">
+            <div class="device-glow w-40 h-40 sm:w-60 sm:h-60 rounded-full bg-gradient-to-br from-[#0A0F24] to-[#1A1039] border-2 border-[#29B6F6] flex items-center justify-center">
+                <div class="w-3/4 h-3/4 rounded-full bg-[#0A0F24] border border-[#1DE9B6] flex items-center justify-center">
+                    <div class="text-[#1DE9B6] title-font text-xs sm:text-sm">V.E.D.A</div>
+                </div>
+            </div>
+            
+            <!-- Light beams -->
+            <div class="light-beam" style="top: 80%; left: 0%; transform: rotate(30deg); animation-delay: 0s;"></div>
+            <div class="light-beam" style="top: 50%; left: 50%; transform: rotate(90deg); animation-delay: 0.5s;"></div>
+            <div class="light-beam" style="top: 50%; left: 50%; transform: rotate(150deg); animation-delay: 1s;"></div>
+            <div class="light-beam" style="top: 50%; left: 50%; transform: rotate(210deg); animation-delay: 1.5s;"></div>
+            <div class="light-beam" style="top: 50%; left: 50%; transform: rotate(270deg); animation-delay: 2s;"></div>
+            <div class="light-beam" style="top: 50%; left: 50%; transform: rotate(330deg); animation-delay: 2.5s;"></div>
+        </div>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <button class="button-64" role="button">
+                <span class="text">Start Free Demo</span>
+            </button>
+
+              <button class="border border-blue-400 text-blue-400 px-8 py-4 rounded-full hover:bg-blue-900 hover:bg-opacity-30 transition font-medium text-lg flex items-center justify-center space-x-2">
+    <span>See How It Works</span>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w- text-white" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+    </svg>
+</button>
+
+            </div>
+           <br>
+           <div class="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto px-4">
+
+
+    <div class="glass-card p-4 rounded-xl flex flex-col items-centerbaby-card" style="min-width: 120px;">
+      <div class="text-4xl mb-2 text-pink-400 neon-text">👶</div>
+      <p class="text-sm">Baby Mode</p>
+    </div>
+
+    <div class="glass-card p-4 rounded-xl flex flex-col items-center pet-card" style="min-width: 120px;">
+      <div class="text-4xl mb-2 text-blue-400 neon-text">🐶</div>
+      <p class="text-sm">Pet Care</p>
+    </div>
+
+    <div class="glass-card p-4 rounded-xl flex flex-col items-center elder-card" style="min-width: 120px;">
+      <div class="text-4xl mb-2 text-green-400 neon-text">👵</div>
+      <p class="text-sm">Elder Care</p>
+    </div>
+
+    <div class="glass-card p-4 rounded-xl flex flex-col items-center light-card" style="min-width: 120px;">
+      <div class="text-4xl mb-2 text-white">💡</div>
+      <p class="text-sm">Smart Light</p>
+    </div>
+
+    <div class="glass-card p-4 rounded-xl flex flex-col items-center music-card" style="min-width: 120px;">
+      <div class="text-4xl mb-2 text-purple-400 neon-text">🎵</div>
+      <p class="text-sm">Mood Music</p>
+    </div>
+
+    <div class="glass-card p-4 rounded-xl flex flex-col items-center robot-card" style="min-width: 120px;">
+      <div class="text-4xl mb-2 text-yellow-300 neon-text">🤖</div>
+      <p class="text-sm">Robot Assist</p>
+    </div>
+
+  </div>
+          
+        </section>
+        
+        </div>
+        
+        <div class="wave-bg"></div>
+    </section>
+    </section>
+           
+
+            </div>
+           
+        <!-- </div>
+        <div class="wave-bg"></div>
+        <div class="wave-bg"></div>
+        <div class="wave-bg"></div> -->
+    </section>
+        <!-- Demo Experience Section -->
+         
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="dashboard-title text-3xl md:text-4xl font-bold title-font mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                V.E.D.A — While others wait for commands, V.E.D.A understands your silence.
+            </h2>
+        </section>
+         
+        <!-- Emotion Simulator Section -->
+    <section id="emotion" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-[#0A0F24] to-[#0F172A]">
+        <div class="text-center mb-16 fade-in">
+            <h2 class="title-font text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+                <span class="text-[#1DE9B6]">Emotion</span> Detection Engine
+            </h2>
+            <p class="body-font text-lg text-gray-300 max-w-3xl mx-auto">
+                Our proprietary AI analyzes vocal patterns, facial expressions, and biometric data to understand emotional states with 94.7% accuracy.
+            </p>
+        </div>
+        
+        <div class="glass rounded-xl p-6 max-w-4xl mx-auto fade-in">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="flex-1">
+                    <div class="bg-[#0F172A] rounded-lg p-4 mb-4">
+                        <!-- Face display area -->
+                        <div class="w-full h-48 bg-[#0A0F24] rounded-lg mb-4 flex items-center justify-center">
+                            <div class="text-gray-500">Face detection will appear here</div>
+                        </div>
+                        
+                        <!-- Waveform visualization -->
+                        <div class="waveform w-full h-12 mb-4">
+                            <div class="waveform-bar" style="left: 5%; animation-delay: 0s;"></div>
+                            <div class="waveform-bar" style="left: 15%; animation-delay: 0.1s;"></div>
+                            <div class="waveform-bar" style="left: 25%; animation-delay: 0.2s;"></div>
+                            <div class="waveform-bar" style="left: 35%; animation-delay: 0.3s;"></div>
+                            <div class="waveform-bar" style="left: 45%; animation-delay: 0.4s;"></div>
+                            <div class="waveform-bar" style="left: 55%; animation-delay: 0.5s;"></div>
+                            <div class="waveform-bar" style="left: 65%; animation-delay: 0.6s;"></div>
+                            <div class="waveform-bar" style="left: 75%; animation-delay: 0.7s;"></div>
+                            <div class="waveform-bar" style="left: 85%; animation-delay: 0.8s;"></div>
+                            <div class="waveform-bar" style="left: 95%; animation-delay: 0.9s;"></div>
+                        </div>
+                        
+                        
+                        <button id="simulateBtn" class="w-full bg-[#1DE9B6] hover:bg-[#29B6F6] text-[#0A0F24] font-bold py-3 px-4 rounded-lg transition duration-300">
+                            Simulate Emotion
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1">
+                    <h3 class="body-font text-xl font-semibold mb-4">Detection Analysis</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Happiness</span>
+                                <span class="text-sm text-[#1DE9B6]" id="happinessPct">0%</span>
+                            </div>
+                            <div class="w-full bg-[#0A0F24] rounded-full h-2">
+                                <div id="happinessBar" class="bg-[#1DE9B6] h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Sadness</span>
+                                <span class="text-sm text-[#29B6F6]" id="sadnessPct">0%</span>
+                            </div>
+                            <div class="w-full bg-[#0A0F24] rounded-full h-2">
+                                <div id="sadnessBar" class="bg-[#29B6F6] h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Stress</span>
+                                <span class="text-sm text-[#FF6D00]" id="stressPct">0%</span>
+                            </div>
+                            <div class="w-full bg-[#0A0F24] rounded-full h-2">
+                                <div id="stressBar" class="bg-[#FF6D00] h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Anger</span>
+                                <span class="text-sm text-[#FF3D00]" id="angerPct">0%</span>
+                            </div>
+                            <div class="w-full bg-[#0A0F24] rounded-full h-2">
+                                <div id="angerBar" class="bg-[#FF3D00] h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 glass p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">Triggered Action:</h4>
+                        <p id="actionText" class="text-gray-300">No action triggered yet</p>
+                        <div class="text-xs text-gray-400 mt-2" id="timestamp">Timestamp: --:--:--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+               <!-- Live Dashboard -->
+    <section id="dashboard" class="py-20 px-4 md:px-10 lg:px-20">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-futuristic text-3xl md:text-4xl mb-2 text-center">Live Home Dashboard</h2>
+            <p class="text-blue-300 text-center mb-12 max-w-3xl mx-auto">Your home's status in real-time, adapting to your emotions and needs</p>
+           
+            <!-- <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> -->
+
+                
+                <!-- Emotion Detection Card -->
+
+                <div class="dashboard-card glass-card p-6 rounded-xl baby-card mb-8 border border-blue-500 border-opacity-30 happy">
+    <div class="flex flex-col md:flex-row items-center justify-between">
+        <div class="flex items-center space-x-4 mb-4 md:mb-0">
+            <div class="relative">
+                <div class="w-20 h-20 rounded-full bg-gray-800 flex items-center justify-center overflow-hidden">
+                    <img id="user-face" src="https://ui-avatars.com/api/?name=User&background=0A0F24&color=29B6F6" alt="User Face" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-1 -right-1 bg-blue-500 rounded-full p-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-futuristic text-xl">Detected Emotion</h3>
+                <div class="flex items-center space-x-2">
+                    <span id="emotion-emoji" class="text-3xl">😊</span>
+                    <span id="emotion-text" class="text-2xl font-medium">Happy</span>
+                    <span class="text-blue-400">(87% confidence)</span>
+                </div>
+            </div>
+        </div>
+        <div class="flex space-x-3">
+            <button onclick="simulateEmotion('happy')" class="px-4 py-2 rounded-full bg-yellow-500 bg-opacity-20 border border-yellow-500 flex items-center space-x-2">
+                <span>😊 Happy</span>
+            </button>
+            <button onclick="simulateEmotion('calm')" class="px-4 py-2 rounded-full bg-blue-500 bg-opacity-20 border border-blue-500 flex items-center space-x-2">
+                <span>😌 Calm</span>
+            </button>
+            <button onclick="simulateEmotion('angry')" class="px-4 py-2 rounded-full bg-red-500 bg-opacity-20 border border-red-500 flex items-center space-x-2">
+                <span>😠 Angry</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+          
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                   <!-- Mode Selector -->
+                <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-2 rounded-lg bg-purple-900 bg-opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-futuristic text-lg">Home Mode</h3>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center justify-between p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="p-2 rounded-lg bg-blue-900 bg-opacity-50">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                                    </svg>
+                                </div>
+                                <span>General Mode</span>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <button class="w-full flex items-center justify-between p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="p-2 rounded-lg bg-pink-900 bg-opacity-50">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                    </svg>
+                                </div>
+                                <span>Baby Sleep Mode</span>
+                            </div>
+                        </button>
+                        <button class="w-full flex items-center justify-between p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="p-2 rounded-lg bg-yellow-900 bg-opacity-50">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                                    </svg>
+                                </div>
+                                <span>Pet Monitor Mode</span>
+                            </div>
+                        </button>
+                        <button class="w-full flex items-center justify-between p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="p-2 rounded-lg bg-green-900 bg-opacity-50">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                </div>
+                                <span>Elder Support Mode</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Music/Mood Sync -->
+                <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30">
+                    
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-2 rounded-lg bg-purple-900 bg-opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                            </div>
+                            
+                            <h3 class="font-futuristic text-lg">Music/Mood Sync</h3>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-16 h-16 rounded-lg bg-gray-800 overflow-hidden">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02ff9ca10b55ce82ae553c8228" alt="Album Cover" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">Happy Vibes Playlist</h4>
+                            <p class="text-sm text-gray-400">Adaptive to your mood</p>
+                            <div class="flex items-center space-x-2 mt-1">
+                                <div class="flex space-x-1">
+                                    <div class="w-1 h-3 bg-purple-400 rounded-full animate-wave"></div>
+                                    <div class="w-1 h-5 bg-purple-400 rounded-full animate-wave delay-75"></div>
+                                    <div class="w-1 h-2 bg-purple-400 rounded-full animate-wave delay-100"></div>
+                                    <div class="w-1 h-4 bg-purple-400 rounded-full animate-wave delay-150"></div>
+                                </div>
+                                <span class="text-xs text-purple-400">Now Playing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-gray-400 mb-1">
+                        <span>1:23</span>
+                        <span>5:45</span>
+                    </div>
+                    <div class="w-full h-1 bg-gray-700 rounded-full mb-3">
+                        <div class="h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full" style="width: 35%;"></div>
+                    </div>
+
+
+                      <div class="flex justify-between items-center">
+                        <button class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-sm">
+                            <i class="fas fa-backward"></i>
+                        </button>
+                        <button class="bg-purple-600 hover:bg-purple-500 px-4 py-1 rounded-full text-sm">
+                            <i class="fas fa-play"></i> Play
+                        </button>
+                        <button class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-sm">
+                            <i class="fas fa-forward"></i>
+                        </button>
+                    </div>
+                   
+                         <div class="flex justify-between">
+        <!-- All your play/pause/skip/replay buttons here -->
+    </div>
+    <div class="mt-4">
+        <h4 class="text-sm font-medium text-purple-300 mb-2">Play History</h4>
+        <div class="max-h-24 overflow-y-auto pr-1 custom-scrollbar text-xs text-gray-400 space-y-1">
+            <div class="flex justify-between">
+                <span>Happy Vibes - Track 01</span>
+                <span>1:12 PM</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Calm Nights - Track 02</span>
+                <span>1:09 PM</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Energetic Beats - Track 03</span>
+                <span>1:05 PM</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Lo-Fi Chill - Track 04</span>
+                <span>1:00 PM</span>
+            </div>
+            <!-- Add more tracks as needed -->
+        </div>
+    </div>
+                    </div>
+               
+                
+                    
+                <!-- Room Temperature -->
+                <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-2 rounded-lg bg-red-900 bg-opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-futuristic text-lg">Room Temperature</h3>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="relative w-40 h-40">
+                            <svg class="w-full h-full" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#333" stroke-width="8" />
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#tempGradient)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" transform="rotate(-90 50 50)" />
+                                <text x="50" y="55" text-anchor="middle" font-size="24" fill="white" class="font-futuristic">29°C</text>
+                                <defs>
+                                    <linearGradient id="tempGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#1DE9B6" />
+                                        <stop offset="50%" stop-color="#29B6F6" />
+                                        <stop offset="100%" stop-color="#8E24AA" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        
+                    </div>
+                    <span class="text-xs bg-gray-800 px-2 py-1 rounded">LIVE</span>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3">
+                            <div class="flex items-center space-x-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                                </svg>
+                                <span>Living Room</span>
+                            </div>
+                            <div class="text-2xl font-medium mt-1">22°C</div>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3">
+                            <div class="flex items-center space-x-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                                </svg>
+                                <span>Bedroom</span>
+                            </div>
+                            <div class="text-2xl font-medium mt-1">20°C</div>
+                           
+                            </div>
+                    </div>
+                     <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-info-circle text-gray-400"></i>
+                            <span class="text-xs text-gray-400">Humidity: <span class="text-gray-300">45%</span></span>
+                        </div>
+                        <button class="text-xs bg-gray-800 px-2 py-1 rounded hover:bg-gray-700">More Data</button>
+                    </div>
+                </div>
+                
+               <!-- Lighting Control Card -->
+<div class="glass-card p-6">
+    <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold flex items-center gap-2">
+            <i class="fas fa-lightbulb text-yellow-400"></i> Lighting Control
+        </h3>
+        <div class="flex items-center gap-2">
+            <span class="text-xs">AUTO</span>
+            <label class="toggle-switch small">
+                <input type="checkbox" id="lighting-auto" checked>
+                <span class="slider small"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <p class="text-sm text-gray-400 mb-2">
+            Current mood lighting: 
+            <span id="lighting-mode" class="font-medium text-cyan-400">Soft Warm</span>
+        </p>
+        <div class="grid grid-cols-5 gap-2 mb-4">
+            <div class="h-8 rounded bg-gradient-to-b from-yellow-200 to-yellow-400 cursor-pointer" title="Warm"></div>
+            <div class="h-8 rounded bg-gradient-to-b from-blue-200 to-blue-400 cursor-pointer" title="Cool"></div>
+            <div class="h-8 rounded bg-gradient-to-b from-purple-200 to-purple-400 cursor-pointer" title="Relax"></div>
+            <div class="h-8 rounded bg-gradient-to-b from-red-200 to-red-400 cursor-pointer" title="Alert"></div>
+            <div class="h-8 rounded bg-gradient-to-b from-green-200 to-green-400 cursor-pointer" title="Focus"></div>
+        </div>
+    </div>
+
+    <div>
+        <label class="text-sm text-gray-400 mb-1 block">Brightness</label>
+        <input type="range" min="0" max="100" value="75" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+    </div>
+
+    <!-- Live Room Status (Scrollable) -->
+    <div class="mt-6 max-h-28 overflow-y-auto space-y-3 custom-scrollbar pr-1">
+        <div class="flex justify-between items-center">
+            <span>Living Room</span>
+            <div class="flex items-center space-x-2">
+                <span class="text-blue-400">75%</span>
+                <div class="w-20 h-2 bg-gray-700 rounded-full">
+                    <div class="h-2 bg-blue-400 rounded-full" style="width: 75%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-between items-center">
+            <span>Bedroom</span>
+            <div class="flex items-center space-x-2">
+                <span class="text-blue-400">30%</span>
+                <div class="w-20 h-2 bg-gray-700 rounded-full">
+                    <div class="h-2 bg-blue-400 rounded-full" style="width: 30%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-between items-center">
+            <span>Kitchen</span>
+            <div class="flex items-center space-x-2">
+                <span class="text-blue-400">100%</span>
+                <div class="w-20 h-2 bg-gray-700 rounded-full">
+                    <div class="h-2 bg-blue-400 rounded-full" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lighting History Log -->
+    <div class="mt-6">
+        <h4 class="text-sm text-gray-300 mb-2 font-semibold">History</h4>
+        <div class="max-h-28 overflow-y-auto space-y-2 custom-scrollbar pr-1 text-sm">
+            <div class="flex justify-between">
+                <span><span class="font-medium text-cyan-400">Living Room</span> - Warm Light On (75%)</span>
+                <span class="text-gray-500 text-xs">2 min ago</span>
+            </div>
+            <div class="flex justify-between">
+                <span><span class="font-medium text-cyan-400">Bedroom</span> - Light Off</span>
+                <span class="text-gray-500 text-xs">10 min ago</span>
+            </div>
+            <div class="flex justify-between">
+                <span><span class="font-medium text-cyan-400">Kitchen</span> - Focus Mode (100%)</span>
+                <span class="text-gray-500 text-xs">15 min ago</span>
+            </div>
+            <div class="flex justify-between">
+                <span><span class="font-medium text-cyan-400">Bathroom</span> - Cool Light (40%)</span>
+                <span class="text-gray-500 text-xs">20 min ago</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+              
+                <!-- Bot Status -->
+                <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-2 rounded-lg bg-green-900 bg-opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-futuristic text-lg">Bot Status</h3>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="relative">
+                            <div class="w-24 h-24 bg-gray-800 rounded-full flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                                </svg>
+                            </div>
+                            <div class="absolute -bottom-2 -right-2 bg-green-500 rounded-full px-2 py-1 text-xs flex items-center">
+                                <div class="w-2 h-2 rounded-full bg-white mr-1 animate-pulse"></div>
+                                <span>Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mb-4">
+                        <h4 class="font-medium">HomeSense Bot</h4>
+                        <p class="text-sm text-gray-400">Currently patrolling</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                        <div class="bg-gray-800 bg-opacity-50 rounded p-2">
+                            <div class="font-medium">Battery</div>
+                            <div class="text-green-400">87%</div>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 rounded p-2">
+                            <div class="font-medium">Speed</div>
+                            <div class="text-blue-400">0.5 m/s</div>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 rounded p-2">
+                            <div class="font-medium">Tasks</div>
+                            <div class="text-purple-400">3/5</div>
+                        </div>
+                    </div>
+                    <button class="mt-4 w-full py-2 rounded-lg bg-green-900 bg-opacity-50 hover:bg-opacity-70 transition flex items-center justify-center space-x-2">
+                        <span>Control Bot</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                                    <!-- Robot Task Log Card -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-robot text-green-400"></i> History
+                        </h3>
+                        <button class="text-xs bg-gray-800 px-2 py-1 rounded hover:bg-gray-700">View All</button>
+                    </div>
+                    <div class="space-y-3 max-h-48 overflow-y-auto">
+                        <div class="flex items-start gap-3">
+                            <!-- <div class="w-8 h-8 rounded-full bg-green-900 bg-opacity-50 flex items-center justify-center mt-1">
+                                <i class="fas fa-robot text-green-400 text-sm"></i>
+                            </div> -->
+               <!-- Scrollable activity wrapper (1 visible, rest scrollable) -->
+<div class="max-h-20 overflow-y-auto pr-1 space-y-4 custom-scrollbar">
+    <!-- Auto-clean -->
+    <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-green-900 bg-opacity-50 flex items-center justify-center mt-1">
+            <i class="fas fa-robot text-green-400 text-sm"></i>
+        </div>
+        <div>
+            <p class="text-sm"><span class="font-medium">Auto-clean</span> triggered in <span class="text-cyan-400">Bathroom 2</span></p>
+            <p class="text-xs text-gray-400">2 minutes ago</p>
+        </div>
+    </div>
+
+    <!-- Vacuum -->
+    <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-green-900 bg-opacity-50 flex items-center justify-center mt-1">
+            <i class="fas fa-robot text-green-400 text-sm"></i>
+        </div>
+        <div>
+            <p class="text-sm"><span class="font-medium">Vacuum</span> completed in <span class="text-cyan-400">Living Room</span></p>
+            <p class="text-xs text-gray-400">35 minutes ago</p>
+        </div>
+    </div>
+
+    <!-- Mop -->
+    <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-green-900 bg-opacity-50 flex items-center justify-center mt-1">
+            <i class="fas fa-robot text-green-400 text-sm"></i>
+        </div>
+        <div>
+            <p class="text-sm"><span class="font-medium">Mop</span> scheduled for <span class="text-cyan-400">Kitchen</span> at 8:00 PM</p>
+            <p class="text-xs text-gray-400">1 hour ago</p>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+
+                
+                </div>
+
+                <!-- Voice Input Card -->
+       <!-- <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30 hover:border-opacity-70 transition"> -->
+                <div class="glass-card p-6">
+                    <!-- <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-microphone text-blue-400"></i> 
+                        </h3>
+                        
+                    </div> -->
+
+                      <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-3 rounded-lg bg-blue-900 bg-opacity-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-futuristic text-xl">Voice Input Feed</h3>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">LIVE</span>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-50 rounded-lg p-4 min-h-15">
+                        <p id="voice-feed" class="text-gray-300 italic">Listening for voice commands...</p>
+                    </div>
+                    <div class="bg-gray-800 rounded-xl p-4 my-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="relative">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center animate-pulse">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-sm text-gray-400 mb-1">Listening...</div>
+                                <div class="w-full h-2 bg-gray-700 rounded-full">
+                                    <div class="h-2 bg-blue-400 rounded-full animate-pulse" style="width: 60%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <div class="flex gap-2">
+                            <button class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-sm">
+                                <i class="fas fa-history"></i> History
+                            </button>
+                            <button class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-sm">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-gray-400">Language:</span>
+                            <span class="text-xs font-medium">English</span>
+                        </div>
+                    </div>
+
+                    <!-- Voice Control -->
+                
+                    <div class="space-y-2">
+                        <div class="text-sm text-gray-400">Try saying:</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-800 rounded-full text-sm">"I'm feeling stressed"</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-full text-sm">"Movie night mode"</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded-full text-sm">"Turn off the lights"</span>
+                        </div>
+                    </div>
+                </div>
+                
+                
+               
+                
+                <!-- Music Sync Card -->
+                
+
+
+                <!-- Pet Monitor -->
+                <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30 hover:border-opacity-70 transition">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-3 rounded-lg bg-yellow-900 bg-opacity-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-futuristic text-xl">Pet Monitor Mode</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">Detects pet distress sounds (barking, crying) and notifies your phone with live video feed.</p>
+                    
+                    <div class="flex items-center justify-center my-6">
+                        <div class="relative">
+                            <div class="w-32 h-32 rounded-full bg-gray-800 flex items-center justify-center overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Pet" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute -bottom-2 -right-2 bg-yellow-500 rounded-full px-2 py-1 text-xs flex items-center">
+                                <div class="w-2 h-2 rounded-full bg-white mr-1 animate-pulse"></div>
+                                <span>Monitoring</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3">
+                        <div class="flex items-center justify-between mb-2"> 
+                            <span class="text-sm">Last Alert</span>
+                            <span class="text-xs text-yellow-400">2 min ago</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="p-2 rounded-full bg-yellow-900 bg-opacity-30">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                </svg>
+                            </div>
+                            <span class="text-sm">Barking detected in living room</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-xs text-gray-400">Last alert: <span class="text-gray-300">No recent alerts</span></p>
+                    </div>
+                    </div>
+                </div>
+
+                
+                <!-- Security -->
+                <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30 hover:border-opacity-70 transition">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-3 rounded-lg bg-red-900 bg-opacity-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-futuristic text-xl">Smart Security</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">Advanced facial recognition, motion detection, and automated alerts keep your home safe and secure.</p>
+                    <div class="relative my-6 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Security" class="w-full h-40 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                                <span class="text-sm">3 motion alerts today</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-sm text-gray-400">Security Status</div>
+                            <div class="text-green-400">All systems normal</div>
+                        </div>
+                        <button class="px-4 py-2 rounded-full bg-red-900 bg-opacity-50 hover:bg-opacity-70 transition flex items-center space-x-2">
+                            <span>View Alerts</span>
+                        </button>
+                    </div>
+                </div>
+         <!-- Baby Sleep -->
+                <div class="glass-card rounded-xl p-6 border border-blue-500 border-opacity-30 hover:border-opacity-70 transition">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-3 rounded-lg bg-pink-900 bg-opacity-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                        </div>
+                        <h3 class="font-futuristic text-xl">Baby Sleep Mode</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">Automatically dims lights, activates noise cancellation, and monitors room conditions for optimal baby sleep.</p>
+                    <div class="flex items-center justify-center my-6">
+                        <div class="relative w-full max-w-xs">
+                            <div class="bg-gray-800 rounded-xl p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div>
+                                        <div class="text-sm text-gray-400">Baby Room</div>
+                                        <div class="text-xl font-medium">Ideal Sleep Conditions</div>
+                                    </div>
+                                    <div class="text-green-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <div class="text-sm text-gray-400">Temperature</div>
+                                        <div class="text-lg">22°C</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-gray-400">Humidity</div>
+                                        <div class="text-lg">50%</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-gray-400">Light Level</div>
+                                        <div class="text-lg">10%</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-gray-400">Noise</div>
+                                        <div class="text-lg">Low</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <!-- Baby & Pet Mode Card -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-baby text-pink-400"></i> Baby & Pet Mode
+                        </h3>
+                        <label class="toggle-switch small">
+                            <input type="checkbox" id="baby-pet-mode">
+                            <span class="slider small"></span>
+                        </label>
+                    </div>
+
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pink-900 bg-opacity-50 flex items-center justify-center">
+                                <i class="fas fa-baby text-pink-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">Baby monitor</p>
+                                <p class="text-xs text-gray-400">Status: <span class="text-green-400">No activity</span></p>
+                            </div>
+                        </div>
+
+                    
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-900 bg-opacity-50 flex items-center justify-center">
+                                <i class="fas fa-dog text-blue-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">Pet monitor</p>
+                                <p class="text-xs text-gray-400">Status: <span class="text-green-400">Calm</span></p>
+                            </div>
+                        </div>
+                    <!-- </div> -->
+<div class="flex items-center space-x-3">
+    <div class="p-2 rounded-full bg-green-900 bg-opacity-30">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+    </div>
+    <div>
+        <div class="font-medium">Medication Reminder</div>
+        <div class="text-sm text-gray-400">Next dose in 2 hours</div>
+    </div>
+</div>
+
+                  
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-xs text-gray-400">Last alert: <span class="text-gray-300">No recent alerts</span></p>
+                    </div>
+                </div>
+                
+
+                 
+      
+                <!-- Baby & Pet Mode Card
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-baby text-pink-400"></i> Baby & Pet Mode
+                        </h3>
+                        <label class="toggle-switch small">
+                            <input type="checkbox" id="baby-pet-mode">
+                            <span class="slider small"></span>
+                        </label>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pink-900 bg-opacity-50 flex items-center justify-center">
+                                <i class="fas fa-baby text-pink-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">Baby monitor</p>
+                                <p class="text-xs text-gray-400">Status: <span class="text-green-400">No activity</span></p>
+                            </div>
+                        </div>
+                       
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-800">
+                        <p class="text-xs text-gray-400">Last alert: <span class="text-gray-300">No recent alerts</span></p>
+                    </div>
+                </div>
+                 -->
+
+              
+                <!-- Emergency Trigger Log Card -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-bell text-red-400"></i> Emergency Triggers
+                        </h3>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">MONITORING</span>
+                    </div>
+                    <div class="mb-4">
+                        <div class="bg-gray-900 bg-opacity-50 rounded-lg p-4 text-center">
+                            <i class="fas fa-check-circle text-green-400 text-4xl mb-2"></i>
+                            <p class="font-medium">All systems normal</p>
+                            <p class="text-sm text-gray-400">No emergency triggers detected</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-user-friends text-gray-400"></i>
+                                <span class="text-sm">Fall detection</span>
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded bg-green-900 bg-opacity-50 text-green-400">Active</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-exclamation-triangle text-gray-400"></i>
+                                <span class="text-sm">Panic scream</span>
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded bg-green-900 bg-opacity-50 text-green-400">Active</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-fire text-gray-400"></i>
+                                <span class="text-sm">Fire alarm</span>
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded bg-green-900 bg-opacity-50 text-green-400">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold title-font mb-4 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                How V.E.D.A Works
+            </h2>
+            <p class="text-xl text-gray-300 mb-16 text-center max-w-3xl mx-auto">
+                The world's most advanced emotion-aware automation system
+            </p>
+            
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-full h-1 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full opacity-20"></div>
+                </div>
+                <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="glass-card p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                            1
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Face or Voice Input</h3>
+                        <p class="text-gray-400">V.E.D.A continuously analyzes your facial expressions and voice tone using advanced AI models.</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="glass-card p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                            2
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Emotion Engine</h3>
+                        <p class="text-gray-400">TensorFlow.js processes the data to determine your emotional state with high accuracy.</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="glass-card p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                            3
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Matched Rule</h3>
+                        <p class="text-gray-400">Firebase database matches your emotion to predefined automation rules and preferences.</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="glass-card p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                            4
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Device Control</h3>
+                        <p class="text-gray-400">WebSocket and MQTT protocols trigger IoT devices to create the perfect environment.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 glass-card p-8 rounded-xl">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold mb-4">Real-time Emotion Processing</h3>
+                        <p class="text-gray-400 mb-6">
+                            V.E.D.A's neural networks analyze over 100 facial micro-expressions and 200+ voice characteristics to understand your emotional state with 94.7% accuracy.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-xl text-cyan-400">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Multi-modal Analysis</h4>
+                                    <p class="text-sm text-gray-400">Combines facial and voice data for comprehensive understanding</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-xl text-blue-400">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Instant Response</h4>
+                                    <p class="text-sm text-gray-400">Reacts to emotional changes in less than 300ms</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-xl text-purple-400">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Privacy Focused</h4>
+                                    <p class="text-sm text-gray-400">All processing happens locally on your devices</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="bg-gray-800 rounded-xl p-4 aspect-video flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-32 h-32 rounded-full bg-gray-700 mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-user text-5xl text-gray-500"></i>
+                                </div>
+                                <div class="voice-wave mb-4">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <p class="text-gray-400">Live emotion analysis visualization</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- V.E.D.A Versions Section -->
+        <section id="versions" class="mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center glow-teal">V.E.D.A Evolution</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- V.E.D.A 1.0 -->
+                <div class="glass-card rounded-xl p-6 card-hover border border-teal-500 border-opacity-30 hover:border-opacity-100 transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold glow-teal">V.E.D.A 1.0</h3>
+                        <span class="text-xs px-2 py-1 bg-teal-900 bg-opacity-50 rounded-full">CURRENT</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Basic emotion detection and home automation integration</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Real-time emotion analysis</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Voice command integration</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Basic smart home controls</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full py-2 border border-teal-400 text-teal-400 rounded-lg font-medium hover:bg-teal-400 hover:bg-opacity-10 transition">
+                        Learn More
+                    </button>
+                </div>
+                
+                <!-- V.E.D.A 2.0 -->
+                <div class="glass-card rounded-xl p-6 card-hover border border-blue-500 border-opacity-30 hover:border-opacity-100 transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold glow-blue">V.E.D.A 2.0</h3>
+                        <span class="text-xs px-2 py-1 bg-blue-900 bg-opacity-50 rounded-full">COMING SOON</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Advanced learning and adaptive scheduling</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Cloud memory of user patterns</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Emotion-adaptive schedules</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Real-time remote camera sync</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full py-2 border border-blue-400 text-blue-400 rounded-lg font-medium hover:bg-blue-400 hover:bg-opacity-10 transition">
+                        Join Waitlist
+                    </button>
+                </div>
+                
+                <!-- V.E.D.A 3.0 -->
+                <div class="glass-card rounded-xl p-6 card-hover border border-pink-500 border-opacity-30 hover:border-opacity-100 transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold glow-pink">V.E.D.A 3.0</h3>
+                        <span class="text-xs px-2 py-1 bg-pink-900 bg-opacity-50 rounded-full">FUTURE</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Complete ecosystem with wearable integration</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Global network control</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Wearable emotion bands</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>AI training by user behavior</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full py-2 border border-pink-400 text-pink-400 rounded-lg font-medium hover:bg-pink-400 hover:bg-opacity-10 transition">
+                        Future Concepts
+                    </button>
+                </div>
+            </div>
+        </section>
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold title-font mb-4 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                Smart Features
+            </h2>
+            <p class="text-xl text-gray-300 mb-16 text-center max-w-3xl mx-auto">
+                Emotion-aware automation that adapts to your needs
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Emotion-to-Action Automation</h3>
+                    <p class="text-gray-400 mb-4">
+                        Your home automatically adjusts lighting, temperature, and music based on your detected mood.
+                    </p>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Sad → Soft Lights</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Angry → Calm Music</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Stressed → Aromatherapy</span>
+                    </div>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Live Voice Coaching</h3>
+                    <p class="text-gray-400 mb-4">
+                        V.E.D.A provides real-time feedback to improve your communication and emotional awareness.
+                    </p>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Tone Adjustment</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Volume Control</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Speech Patterns</span>
+                    </div>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">SmartBot Integration</h3>
+                    <p class="text-gray-400 mb-4">
+                        Seamless control of cleaning robots and other smart devices through voice commands.
+                    </p>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Voice Triggers</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Auto Scheduling</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Maintenance Alerts</span>
+                    </div>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-user-nurse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ElderCare Mode</h3>
+                    <p class="text-gray-400 mb-4">
+                        Advanced monitoring for elderly family members with automatic emergency alerts.
+                    </p>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Fall Detection</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Medication Reminders</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Caregiver Notify</span>
+                    </div>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Natural Voice Commands</h3>
+                    <p class="text-gray-400 mb-4">
+                        Speak naturally to control your home, no rigid command structures required.
+                    </p>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Conversational AI</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Context Aware</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Multi-language</span>
+                    </div>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Offline Privacy Mode</h3>
+                    <p class="text-gray-400 mb-4">
+                        Full functionality without cloud dependency - your data never leaves your home.
+                    </p>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Local Processing</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Encrypted Storage</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">No Tracking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="py-20 px-4 sm:px-6 lg:px-8 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold title-font mb-4 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                Technology Stack
+            </h2>
+            <p class="text-xl text-gray-300 mb-16 text-center max-w-3xl mx-auto">
+                Cutting-edge technologies powering the world's most emotionally intelligent home
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Frontend Card -->
+                <div class="tech-card glass-card p-6" onclick="toggleTechDetails('frontend-details')">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-laptop-code text-blue-400"></i> Frontend
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform" id="frontend-chevron"></i>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Next.js</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">TailwindCSS</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Framer Motion</span>
+                    </div>
+                    <div class="tech-details mt-4" id="frontend-details">
+                        <p class="text-sm text-gray-400 mb-2">
+                            The V.E.D.A. dashboard is built with Next.js for optimal performance and SEO. TailwindCSS enables rapid UI development with utility-first CSS, while Framer Motion powers the smooth animations and transitions.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fas fa-clock"></i>
+                            <span>60fps animations</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Models Card -->
+                <div class="tech-card glass-card p-6" onclick="toggleTechDetails('ai-details')">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-brain text-purple-400"></i> AI Models
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform" id="ai-chevron"></i>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">TensorFlow.js</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">MFCC+CNN</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">FER2013</span>
+                    </div>
+                    <div class="tech-details mt-4" id="ai-details">
+                        <p class="text-sm text-gray-400 mb-2">
+                            Facial emotion detection powered by TensorFlow.js running FER2013 model. Voice emotion analysis uses MFCC feature extraction with CNN classification, achieving 94.7% accuracy in controlled tests.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fas fa-bolt"></i>
+                            <span>300ms response time</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend Card -->
+                <div class="tech-card glass-card p-6" onclick="toggleTechDetails('backend-details')">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-server text-cyan-400"></i> Backend
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform" id="backend-chevron"></i>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Firebase</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">FastAPI</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Python</span>
+                    </div>
+                    <div class="tech-details mt-4" id="backend-details">
+                        <p class="text-sm text-gray-400 mb-2">
+                            Firebase handles real-time data sync and user authentication. FastAPI provides the Python backend for complex AI processing with async capabilities for high concurrency.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>End-to-end encrypted</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hardware Card -->
+                <div class="tech-card glass-card p-6" onclick="toggleTechDetails('hardware-details')">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-microchip text-yellow-400"></i> Hardware
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform" id="hardware-chevron"></i>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Raspberry Pi</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Camera</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">DHT11</span>
+                    </div>
+                    <div class="tech-details mt-4" id="hardware-details">
+                        <p class="text-sm text-gray-400 mb-2">
+                            Raspberry Pi 4 serves as the central hub with camera module for facial analysis. DHT11 sensors monitor temperature and humidity. Optional NodeMCU devices extend coverage.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fas fa-power-off"></i>
+                            <span>5W power consumption</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Real-time Card -->
+                <div class="tech-card glass-card p-6" onclick="toggleTechDetails('realtime-details')">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-bolt text-green-400"></i> Real-time
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform" id="realtime-chevron"></i>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">WebSockets</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">MQTT</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Firebase</span>
+                    </div>
+                    <div class="tech-details mt-4" id="realtime-details">
+                        <p class="text-sm text-gray-400 mb-2">
+                            WebSockets maintain persistent connections for instant updates. MQTT protocol enables lightweight communication with IoT devices. Firebase provides real-time database functionality.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>&lt;100ms latency</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Voice & TTS Card -->
+                <div class="tech-card glass-card p-6" onclick="toggleTechDetails('voice-details')">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i class="fas fa-robot text-pink-400"></i> Voice & TTS
+                        </h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform" id="voice-chevron"></i>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">OpenAI</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Google TTS</span>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded">Custom Tone</span>
+                    </div>
+                    <div class="tech-details mt-4" id="voice-details">
+                        <p class="text-sm text-gray-400 mb-2">
+                            OpenAI Whisper for speech recognition with Google TTS for natural voice output. Custom tone adaptation matches V.E.D.A's responses to the user's current emotional state.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i class="fas fa-language"></i>
+                            <span>12 languages supported</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold title-font mb-4 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                Experience V.E.D.A
+            </h2>
+            <p class="text-xl text-gray-300 mb-16 text-center max-w-3xl mx-auto">
+                Try our interactive demo to see V.E.D.A in action
+            </p>
+            
+            <div class="glass-card p-8 rounded-xl">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold mb-6">Emotion Simulator</h3>
+                        <p class="text-gray-400 mb-6">
+                            Select an emotion or speak naturally to see how V.E.D.A responds to different emotional states.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                            <button class="emoji-btn bg-blue-900 bg-opacity-30 p-4 rounded-lg flex flex-col items-center hover:bg-opacity-50 transition" data-emotion="happy" data-emoji="😊">
+                                <span class="text-3xl mb-2">😊</span>
+                                <span>Happy</span>
+                            </button>
+                            <button class="emoji-btn bg-red-900 bg-opacity-30 p-4 rounded-lg flex flex-col items-center hover:bg-opacity-50 transition" data-emotion="angry" data-emoji="😠">
+                                <span class="text-3xl mb-2">😠</span>
+                                <span>Angry</span>
+                            </button>
+                            <button class="emoji-btn bg-purple-900 bg-opacity-30 p-4 rounded-lg flex flex-col items-center hover:bg-opacity-50 transition" data-emotion="sad" data-emoji="😢">
+                                <span class="text-3xl mb-2">😢</span>
+                                <span>Sad</span>
+                            </button>
+                            <button class="emoji-btn bg-yellow-900 bg-opacity-30 p-4 rounded-lg flex flex-col items-center hover:bg-opacity-50 transition" data-emotion="surprised" data-emoji="😲">
+                                <span class="text-3xl mb-2">😲</span>
+                                <span>Surprised</span>
+                            </button>
+                            <button class="emoji-btn bg-green-900 bg-opacity-30 p-4 rounded-lg flex flex-col items-center hover:bg-opacity-50 transition" data-emotion="calm" data-emoji="😌">
+                                <span class="text-3xl mb-2">😌</span>
+                                <span>Calm</span>
+                            </button>
+                            <button class="emoji-btn bg-pink-900 bg-opacity-30 p-4 rounded-lg flex flex-col items-center hover:bg-opacity-50 transition" data-emotion="excited" data-emoji="🤩">
+                                <span class="text-3xl mb-2">🤩</span>
+                                <span>Excited</span>
+                            </button>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-400 mb-2">Or try voice input:</label>
+                            <button id="demo-voice-btn" class="w-full bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg text-lg font-bold transition flex items-center justify-center gap-3">
+                                <i class="fas fa-microphone"></i> Click & Speak Naturally
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-2">
+                            <label class="text-gray-400">Special Modes:</label>
+                            <div class="flex gap-2">
+                                <button class="mode-btn bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-sm" data-mode="baby">
+                                    <i class="fas fa-baby"></i> Baby Mode
+                                </button>
+                                <button class="mode-btn bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-sm" data-mode="pet">
+                                    <i class="fas fa-dog"></i> Pet Mode
+                                </button>
+                                <button class="mode-btn bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded text-sm" data-mode="elder">
+                                    <i class="fas fa-user-friends"></i> ElderCare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1">
+                        <div class="bg-gray-800 rounded-xl p-6 h-full">
+                            <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-tv text-blue-400"></i> Demo Output
+                            </h4>
+                            <div class="bg-gray-900 rounded-lg p-4 min-h-64">
+                                <div id="demo-output" class="space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-blue-900 bg-opacity-50 flex items-center justify-center mt-1">
+                                            <i class="fas fa-robot text-blue-400 text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm">Welcome to the V.E.D.A. demo! Select an emotion or speak to see how I respond.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center gap-2">
+                                <div class="flex-1 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-cyan-400 rounded-full h-2" style="width: 30%"></div>
+                                </div>
+                                <span class="text-xs text-gray-400">System Load: 30%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+     <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div class="glass rounded-xl p-8 max-w-md w-full">
+            <h3 class="font-orbitron text-2xl mb-6 text-center">Welcome to V.E.D.A</h3>
+            <div class="mb-6">
+                <label class="block font-sora mb-2">Select Mode</label>
+                <div class="flex space-x-4 mb-4">
+                    <button class="mode-selector flex-1 py-3 rounded-lg border border-[#29B6F6] hover:bg-[#29B6F6] hover:text-[#0A0F24] transition" data-mode="home">
+                         Home
+                    </button>
+                    <button class="mode-selector flex-1 py-3 rounded-lg border border-[#29B6F6] hover:bg-[#29B6F6] hover:text-[#0A0F24] transition" data-mode="office">
+                         🏢 Office
+                    </button>
+                </div>
+            </div>
+            <div class="mb-6">
+                <label class="block font-sora mb-2">Email</label>
+                <input type="email" class="w-full bg-[#0e1538] border border-[#29B6F6] rounded-lg px-4 py-2 focus:outline-none focus:border-[#1DE9B6]">
+            </div>
+            <div class="mb-6">
+                <label class="block font-sora mb-2">Password</label>
+                <input type="password" class="w-full bg-[#0e1538] border border-[#29B6F6] rounded-lg px-4 py-2 focus:outline-none focus:border-[#1DE9B6]">
+            </div>
+            <button id="login-submit" class="w-full bg-[#1DE9B6] hover:bg-[#0bd1a3] text-[#0A0F24] font-bold py-3 px-8 rounded-full transition-all duration-300 mb-4">
+                Login
+            </button>
+            <div class="text-center">
+                <button id="close-login" class="text-sm text-[#29B6F6] hover:text-[#1DE9B6]">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Tools -->
+    <div id="dev-tools-toggle" class="fixed bottom-6 left-6 glass p-2 rounded-full cursor-pointer hover:bg-[#29B6F6] transition-all duration-300 text-xs">
+        DEV
+    </div>
+    <div id="dev-tools" class="fixed bottom-20 left-6 glass p-4 rounded-lg hidden w-64">
+        <h4 class="font-orbitron text-sm mb-2">Developer Tools</h4>
+        <div class="text-xs mb-2 font-mono overflow-y-auto max-h-40">
+            <div class="text-[#1DE9B6]">[10:35:42] Emotion: Happy (82%)</div>
+            <div class="text-[#29B6F6]">[10:35:40] Lighting adjusted</div>
+            <div class="text-[#1DE9B6]">[10:35:38] Music playlist changed</div>
+            <div class="text-[#29B6F6]">[10:35:35] Voice command received</div>
+        </div>
+    </div>
+
+
+    <!-- Creator Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold title-font mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                Meet The Creator
+            </h2>
+            
+            <div class="glass-card p-8 rounded-xl max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-32 h-32 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-4xl">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold mb-2">Dr. Alex Rivera</h3>
+                        <p class="text-lg text-cyan-400 mb-4">AI Researcher & Smart Home Innovator</p>
+                        <p class="text-gray-400 mb-4">
+                            "This system wasn't built. It was born to understand. V.E.D.A. represents a decade of research in affective computing and human-computer interaction."
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-blue-400 hover:text-blue-300">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="text-cyan-400 hover:text-cyan-300">
+                                <i class="fas fa-globe text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-6 rounded-lg">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-2xl mb-4 mx-auto">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-2">Education</h3>
+                    <p class="text-gray-400 text-center">
+                        PhD in Affective Computing from MIT, with postdoctoral research at Stanford's Human-Computer Interaction Lab.
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-lg">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-2xl mb-4 mx-auto">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-2">Achievements</h3>
+                    <p class="text-gray-400 text-center">
+                        Winner of 3 Awwwards, featured in Behance's Interactive Design Gallery, and Google UX Bootcamp finalist.
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-lg">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-2xl mb-4 mx-auto">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-2">Vision</h3>
+                    <p class="text-gray-400 text-center">
+                        Creating technology that understands human emotions to build more intuitive and compassionate smart environments.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-5xl font-bold title-font mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                Ready to Experience the Future of Smart Living?
+            </h2>
+            <p class="text-xl text-gray-300 mb-10">
+                Join the waiting list for V.E.D.A. and be among the first to transform your home into an emotionally aware space.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <button class="bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-lg text-lg font-bold hover:opacity-90 transition">
+                    Join Waitlist
+                </button>
+            </div>
+            <p class="text-sm text-gray-500 mt-4">
+                We respect your privacy. No spam, ever.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <span class="text-2xl font-bold title-font text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">V.E.D.A.</span>
+                    <p class="text-gray-500 mt-2">The world's first voice-emotion detection assistant.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase mb-4">Product</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-300 hover:text-cyan-400 transition">Features</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-cyan-400 transition">Pricing</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-cyan-400 transition">Demo</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase mb-4">Company</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-300 hover:text-cyan-400 transition">About</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-cyan-400 transition">Blog</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-cyan-400 transition">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        
+                        <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      el.classList.add('visible');
+    });
+  });
+</script>
+<!-- Voice Interaction Panel -->
+    <!-- <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="startListening()">
+        <button id="voiceBtn" onclick="startListening()"class="w-14 h-14 rounded-full bg-[#1DE9B6] hover:bg-[#29B6F6] flex items-center justify-center shadow-lg transition-all duration-300 transform hover:scale-110">
+           
+             <span class="text-2xl">🎤</span>
+        </button> -->
+<!-- <h1>🎤 V.E.D.A - Voice Emotion Detection</h1>
+  <button id="voiceBtn" onclick="startListening()">Start Listening</button>
+  <p id="output">🎧 Waiting for voice input...</p> -->
+        <!-- <button onclick="startListening()">
+            <span class="text-2xl">🎤</span> </button>
+<p id="output">Waiting...</p> -->
+
+
+  <h1>🎤 V.E.D.A - Voice Emotion Detection</h1>
+  <button id="voiceBtn" onclick="startListening()">🎙️ Start Listening</button>
+  <p id="output">🎧 Waiting for voice input...</p>
+
+ <script>
+  let audio = null;
+  let recognition = null;
+
+  function speak(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'en-US';
+    msg.rate = 0.95;
+    msg.volume = 5; // 🎤 Assistant voice at full volume
+    speechSynthesis.speak(msg);
+  }
+
+  function playMusic(mood) {
+    if (audio) {
+      audio.pause();
+    }
+
+    let url = "";
+    if (mood === "happy") url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3";
+    else if (mood === "sad") url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+    else if (mood === "angry") url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3";
+
+    audio = new Audio(url);
+    audio.volume = 1; // 🔊 Music volume high
+    audio.play();
+  }
+
+  function detectEmotion(text) {
+    const t = text.toLowerCase();
+
+    if (t.includes("happy")) {
+      document.body.style.backgroundColor = "#FFD700";
+      speak("You said happy. I can sense your joy. Playing your happiness song now.");
+      playMusic("happy");
+
+    } else if (t.includes("sad")) {
+      document.body.style.backgroundColor = "#001F3F";
+      speak("You seem sad. Let me calm your mood with something soft.");
+      playMusic("sad");
+
+    } else if (t.includes("angry")) {
+      document.body.style.backgroundColor = "#8B0000";
+      speak("You sound angry. I'll try soft music to relax you.");
+      playMusic("angry");
+
+    } else if (t.includes("stop") || t.includes("thank you") || t.includes("shutdown")) {
+      if (audio) audio.pause();
+      if (recognition) recognition.stop();  // 🛑 Stop voice recognition
+      speak("Music stopped. I am here when you need me again.");
+
+    } else {
+      speak("I heard you, but could not detect any emotion to respond to.");
+    }
+  }
+
+  function startContinuousListening() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.lang = 'en-US';
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+      const transcript = event.results[event.results.length - 1][0].transcript;
+      document.getElementById("output").innerText = `🗣️ You said: "${transcript}"`;
+      detectEmotion(transcript);
+    };
+
+    recognition.onerror = function(event) {
+      document.getElementById("output").innerText = "❌ Error: " + event.error;
+    };
+
+    recognition.onend = function() {
+      // Re-start unless "stop" was said
+      if (!speechSynthesis.speaking) {
+        recognition.start();
+      }
+    };
+  }
+
+  window.onload = function() {
+    speak("Hello, I am VEDA. I am now listening for your voice.");
+    startContinuousListening();
+  };
+</script>
+  <!-- <script>
+    let audio = null;
+
+    function speak(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = 'en-US';
+      msg.rate = 1;
+      speechSynthesis.speak(msg);
+    }
+
+    function playMusic(mood) {
+      if (audio) {
+        audio.pause();
+      }
+
+      let url = "";
+      if (mood === "happy") url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3";
+      else if (mood === "sad") url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+      else if (mood === "angry") url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3";
+
+      audio = new Audio(url);
+      audio.play();
+    }
+
+    function detectEmotion(text) {
+      const t = text.toLowerCase();
+
+      if (t.includes("happy")) {
+        document.body.style.backgroundColor = "#FFD700";
+        speak("You said happy. I can sense your joy. Playing your happiness song now.");
+        playMusic("happy");
+      } else if (t.includes("sad")) {
+        document.body.style.backgroundColor = "#001F3F";
+        speak("You seem sad. Let me calm your mood with something soft.");
+        playMusic("sad");
+      } else if (t.includes("angry")) {
+        document.body.style.backgroundColor = "#8B0000";
+        speak("You sound angry. I'll try soft music to relax you.");
+        playMusic("angry");
+      } else if (t.includes("stop") || t.includes("thank you") || t.includes("shutdown")) {
+        if (audio) audio.pause();
+        speak("Music stopped. I am here when you need me again.");
+      } else {
+        speak("I heard you. But I didn't detect any emotion to respond to.");
+      }
+    }
+
+    function startContinuousListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[event.results.length - 1][0].transcript;
+        document.getElementById("output").innerText = `🗣️ You said: "${transcript}"`;
+        detectEmotion(transcript);
+      };
+
+      recognition.onerror = function(event) {
+        document.getElementById("output").innerText = "❌ Error: " + event.error;
+      };
+
+      recognition.onend = function() {
+        recognition.start(); // auto restart
+      };
+    }
+
+    // Start listening when page loads
+    window.onload = function() {
+      speak("Hello, I am VEDA. I am now listening for your voice.");
+      startContinuousListening();
+    }
+  </script> -->
+ -->
+
+  
+<!-- <script>
+    function startListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Your browser does not support Speech Recognition.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("output").innerText = `🗣️ You said: "${transcript}"`;
+        detectEmotion(transcript);
+      };
+
+      recognition.onerror = function(event) {
+        document.getElementById("output").innerText = "❌ Error: " + event.error;
+      };
+    }
+
+    function detectEmotion(text) {
+      const lower = text.toLowerCase();
+      let emotion = "neutral";
+
+      if (lower.includes("sad") || lower.includes("upset")) {
+        emotion = "sad";
+      } else if (lower.includes("angry") || lower.includes("mad")) {
+        emotion = "angry";
+      } else if (lower.includes("happy") || lower.includes("excited")) {
+        emotion = "happy";
+      }
+
+      updateUI(emotion);
+    }
+
+    function updateUI(emotion) {
+      const body = document.body;
+
+      switch (emotion) {
+        case "sad":
+          body.style.backgroundColor = "#001F3F";
+          playMusic("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
+          break;
+        case "angry":
+          body.style.backgroundColor = "#8B0000";
+          playMusic("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3");
+          break;
+        case "happy":
+          body.style.backgroundColor = "#FFD700";
+          playMusic("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3");
+          break;
+        default:
+          body.style.backgroundColor = "#0A0F24";
+      }
+    }
+
+    function playMusic(link) {
+      let audio = new Audio(link);
+      audio.autoplay = true;
+      audio.play()
+        .then(() => {
+          console.log("🔊 Music playing...");
+        })
+        .catch((err) => {
+          console.error("❌ Music failed:", err);
+          alert("🔇 Please click on screen or enable speaker permissions.");
+        });
+    }
+  </script> -->
+<!-- <script>
+    function startListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Your browser does not support Speech Recognition.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("output").innerText = `🗣️ You said: "${transcript}"`;
+        detectEmotion(transcript);
+      };
+
+      recognition.onerror = function(event) {
+        document.getElementById("output").innerText = "❌ Error: " + event.error;
+      };
+    }
+
+    function detectEmotion(text) {
+      const lower = text.toLowerCase();
+      let emotion = "neutral";
+
+      if (lower.includes("sad") || lower.includes("upset")) {
+        emotion = "sad";
+      } else if (lower.includes("angry") || lower.includes("mad")) {
+        emotion = "angry";
+      } else if (lower.includes("happy") || lower.includes("excited")) {
+        emotion = "happy";
+      }
+
+      updateUI(emotion);
+    }
+
+    function updateUI(emotion) {
+      const body = document.body;
+
+      switch (emotion) {
+        case "sad":
+          body.style.backgroundColor = "#001F3F";
+          playMusic("calm");
+          break;
+        case "angry":
+          body.style.backgroundColor = "#8B0000";
+          playMusic("soft");
+          break;
+        case "happy":
+          body.style.backgroundColor = "#FFD700";
+          playMusic("upbeat");
+          break;
+        default:
+          body.style.backgroundColor = "#0A0F24";
+      }
+    }
+
+    function playMusic(mood) {
+      let audio = new Audio();
+      if (mood === "calm") audio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+      else if (mood === "soft") audio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3";
+      else if (mood === "upbeat") audio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3";
+
+      audio.play().catch(err => console.error("Autoplay error:", err));
+    }
+  </script> -->
+
+<!-- ✅ Voice Interaction Panel (Clean & Working) -->
+<!-- <div class="fixed bottom-6 right-6 z-50">
+  <button 
+    id="voiceBtn"
+    onclick="startListening()"
+    class="w-14 h-14 rounded-full bg-[#1DE9B6] hover:bg-[#29B6F6] flex items-center justify-center shadow-lg transition-all duration-300 transform hover:scale-110"
+  >
+    <span class="text-2xl">🎤</span>
+  </button>
+</div>
+
+<!-- 📝 Voice Transcript Output -->
+<!-- <div class="fixed bottom-20 right-6 text-white font-mono text-sm bg-[#0A0F24] p-2 rounded shadow-lg">
+  <p id="output">🎧 Waiting for voice input...</p>
+</div> -->
+
+<!-- 🎙️ Voice Recognition Script -->
+<!-- <script>
+  function startListening() {
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+    recognition.start();
+
+    recognition.onresult = function(event) {
+      const transcript = event.results[0][0].transcript;
+      document.getElementById("output").innerText = `🗣️ You said: "${transcript}"`;
+      detectEmotion(transcript); // trigger emotion logic
+    };
+
+    recognition.onerror = function(event) {
+      document.getElementById("output").innerText = "❌ Voice recognition failed.";
+    };
+  }
+
+  function detectEmotion(text) {
+    const lower = text.toLowerCase();
+    let emotion = "neutral";
+
+    if (lower.includes("sad") || lower.includes("upset")) {
+      emotion = "sad";
+    } else if (lower.includes("angry") || lower.includes("mad")) {
+      emotion = "angry";
+    } else if (lower.includes("happy") || lower.includes("excited")) {
+      emotion = "happy";
+    }
+
+    updateUI(emotion);
+  }
+
+  function updateUI(emotion) {
+    const body = document.body;
+
+    switch (emotion) {
+      case "sad":
+        body.style.backgroundColor = "#1A237E"; // sad = deep blue
+        break;
+      case "angry":
+        body.style.backgroundColor = "#B71C1C"; // angry = red
+        break;
+      case "happy":
+        body.style.backgroundColor = "#FDD835"; // happy = yellow
+        break;
+      default:
+        body.style.backgroundColor = "#0A0F24"; // default theme
+    }
+  }
+</script> --> -->
+
+        <!-- <div class="floating-mic" id="micButton">
+        <i class="fas fa-microphone text-white text-2xl"></i>
+    </div> -->
+        
+        <div id="voicePanel" class="hidden absolute bottom-20 right-0 glass rounded-xl p-4 w-64 shadow-xl">
+            <div class="waveform mb-4 h-8">
+                <div class="waveform-bar" style="left: 5%; animation-delay: 0s;"></div>
+                <div class="waveform-bar" style="left: 15%; animation-delay: 0.1s;"></div>
+                <div class="waveform-bar" style="left: 25%; animation-delay: 0.2s;"></div>
+                <div class="waveform-bar" style="left: 35%; animation-delay: 0.3s;"></div>
+                <div class="waveform-bar" style="left: 45%; animation-delay: 0.4s;"></div>
+                <div class="waveform-bar" style="left: 55%; animation-delay: 0.5s;"></div>
+                <div class="waveform-bar" style="left: 65%; animation-delay: 0.6s;"></div>
+                <div class="waveform-bar" style="left: 75%; animation-delay: 0.7s;"></div>
+                <div class="waveform-bar" style="left: 85%; animation-delay: 0.8s;"></div>
+                <div class="waveform-bar" style="left: 95%; animation-delay: 0.9s;"></div>
+            </div>
+            <p class="text-center text-sm text-gray-300">Say "Hello VEDA" to begin</p>
+        </div>
+    </div>
+
+    <script>
+        // Scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Tab functionality
+            const tabs = document.querySelectorAll('[id^="tab"]');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('border-b-2', 'border-[#1DE9B6]', 'text-[#1DE9B6]'));
+                    tab.classList.add('border-b-2', 'border-[#1DE9B6]', 'text-[#1DE9B6]');
+                    
+                    // Hide all contents
+                    contents.forEach(c => c.classList.add('hidden'));
+                    
+                    // Show selected content
+                    const contentId = tab.id.replace('tab', 'content');
+                    document.getElementById(contentId).classList.remove('hidden');
+                });
+            });
+            
+            // Voice panel toggle
+            const voiceBtn = document.getElementById('voiceBtn');
+            const voicePanel = document.getElementById('voicePanel');
+            
+            voiceBtn.addEventListener('click', () => {
+                voicePanel.classList.toggle('hidden');
+            });
+            
+
+                            function startListening() {
+                const recognition = new webkitSpeechRecognition();
+                recognition.lang = 'en-US';
+                recognition.start();
+
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById("output").innerText = `You said: ${transcript}`;
+                    detectEmotion(transcript);
+                };
+                }
+
+                                function detectEmotion(text) {
+                const lower = text.toLowerCase();
+                let emotion = "neutral";
+
+                if (lower.includes("sad") || lower.includes("upset")) {
+                    emotion = "sad";
+                } else if (lower.includes("angry") || lower.includes("mad")) {
+                    emotion = "angry";
+                } else if (lower.includes("happy") || lower.includes("excited")) {
+                    emotion = "happy";
+                }
+
+                updateUI(emotion);
+                }
+function updateUI(emotion) {
+  const body = document.body;
+
+  switch (emotion) {
+    case "sad":
+      body.style.backgroundColor = "#001F3F"; // calm blue
+      playMusic("calm");
+      break;
+    case "angry":
+      body.style.backgroundColor = "#8B0000"; // red tone
+      playMusic("soft");
+      break;
+    case "happy":
+      body.style.backgroundColor = "rgb(245, 41, 190)"; // bright yellow
+      playMusic("upbeat");
+      break;
+    default:
+      body.style.backgroundColor = "#0A0F24";
+  }
+}
+
+function playMusic(mood) {
+  let audio = new Audio();
+  if (mood === "calm") audio.src = "calm.mp3";
+  else if (mood === "soft") audio.src = "soft.mp3";
+  else if (mood === "upbeat") audio.src = "happy.mp3";
+
+  audio.play();
+}
+
+
+            // Emotion simulator
+            const simulateBtn = document.getElementById('simulateBtn');
+            const emotions = [
+                { happiness: 85, sadness: 5, stress: 10, anger: 0, action: "Playing uplifting music and adjusting lights to warm white" },
+                { happiness: 10, sadness: 75, stress: 15, anger: 0, action: "Dimming lights and suggesting comforting activities" },
+                { happiness: 20, sadness: 10, stress: 80, anger: 10, action: "Activating relaxation mode with nature sounds" },
+                { happiness: 5, sadness: 15, stress: 30, anger: 70, action: "Cooling room temperature and playing calming tones" }
+            ];
+            
+            simulateBtn.addEventListener('click', function() {
+                const randomEmotion = emotions[Math.floor(Math.random() * emotions.length)];
+                
+                // Animate progress bars
+                animateProgress('happinessBar', 'happinessPct', randomEmotion.happiness);
+                animateProgress('sadnessBar', 'sadnessPct', randomEmotion.sadness);
+                animateProgress('stressBar', 'stressPct', randomEmotion.stress);
+                animateProgress('angerBar', 'angerPct', randomEmotion.anger);
+                
+                // Update action and timestamp
+                document.getElementById('actionText').textContent = randomEmotion.action;
+                
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                document.getElementById('timestamp').textContent = `Timestamp: ${timeString}`;
+                
+                // Change button text temporarily
+                const originalText = this.textContent;
+                this.textContent = "Analyzing...";
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.disabled = false;
+                }, 2000);
+            });
+            
+            function animateProgress(barId, pctId, targetValue) {
+                const bar = document.getElementById(barId);
+                const pct = document.getElementById(pctId);
+                let current = 0;
+                
+                const interval = setInterval(() => {
+                    if (current >= targetValue) {
+                        clearInterval(interval);
+                        return;
+                    }
+                    
+                    current++;
+                    bar.style.width = current + '%';
+                    pct.textContent = current + '%';
+                }, 20);
+            }
+        });
+    </script>
+
+</body>
+</html>0
